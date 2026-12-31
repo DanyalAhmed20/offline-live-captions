@@ -1,0 +1,35 @@
+@font-face { font-family: 'Plex Sans'; font-weight: 400; src: url('fonts/ibm-plex-sans-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+@font-face { font-family: 'Plex Sans'; font-weight: 600; src: url('fonts/ibm-plex-sans-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+@font-face { font-family: 'Plex Sans'; font-weight: 400; src: url('fonts/ibm-plex-sans-latin-ext-400-normal.woff2') format('woff2'); unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1EFF; }
+@font-face { font-family: 'Plex Sans'; font-weight: 600; src: url('fonts/ibm-plex-sans-latin-ext-600-normal.woff2') format('woff2'); unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1EFF; }
+@font-face { font-family: 'Plex Condensed'; font-weight: 500; src: url('fonts/ibm-plex-sans-condensed-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Plex Condensed'; font-weight: 600; src: url('fonts/ibm-plex-sans-condensed-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Plex Arabic'; font-weight: 400; src: url('fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Plex Arabic'; font-weight: 600; src: url('fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Plex Devanagari'; font-weight: 400; src: url('fonts/ibm-plex-sans-devanagari-devanagari-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Plex Devanagari'; font-weight: 600; src: url('fonts/ibm-plex-sans-devanagari-devanagari-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Nastaliq'; font-weight: 400; src: url('fonts/noto-nastaliq-urdu-arabic-400-normal.woff2') format('woff2'); }
+
+:root {
+  --enamel: #d9e2da;
+  --plate: #ecf1eb;
+  --ink: #12231c;
+  --quiet: #48604f;
+  --rule: #9fb3a4;
+  --lamp: #c93a14;
+  --hall: #0e1c17;
+  --hall-text: #edf3ec;
+  --hall-quiet: #9db3a5;
+  --hall-rule: #2c4438;
+  --text: 'Plex Sans', 'Plex Arabic', 'Plex Devanagari', sans-serif;
+  --label: 'Plex Condensed', 'Plex Arabic', 'Plex Devanagari', sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font-family: var(--text); }
+button, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--lamp); outline-offset: 2px; }
+:lang(ar) { font-family: 'Plex Arabic', 'Plex Sans', sans-serif; }
+:lang(hi) { font-family: 'Plex Devanagari', 'Plex Sans', sans-serif; }
+/* Nastaliq hangs far below the line, so Urdu needs more room between lines. */
+:lang(ur) { font-family: 'Nastaliq', 'Plex Arabic', sans-serif; line-height: 2.1 !important; }

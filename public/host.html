@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Offline live captions</title>
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="fonts.css" />
+    <link rel="stylesheet" href="host.css" />
+    <script type="module" src="host.js"></script>
+  </head>
+  <body data-state="connecting">
+    <header>
+      <h1>Offline live captions</h1>
+      <p id="where">Runs on this machine. No internet needed.</p>
+      <p id="air" role="status"><span id="lamp"></span><span id="air-text">Connecting</span></p>
+    </header>
+
+    <main>
+      <section id="floor" aria-label="What the speaker is saying">
+        <div id="before">
+          <h2>What will be spoken?</h2>
+          <div id="spoken" role="radiogroup" aria-label="Spoken language"></div>
+          <div class="actions">
+            <button id="mic" class="primary">Start microphone</button>
+            <button id="sample">Play the sample talk</button>
+          </div>
+          <p id="problem" role="alert" hidden></p>
+        </div>
+        <div id="during" hidden>
+          <div id="heard" aria-live="off"></div>
+          <div class="actions">
+            <button id="stop">End the talk</button>
+            <button id="again" hidden>Start another talk</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="channels" aria-label="Captions by language"></section>
+    </main>
+
+    <footer id="invite" hidden>
+      <div id="qr"></div>
+      <p>
+        <strong>Read along on your phone</strong>
+        <span>Join this Wi-Fi, then scan, or open <a id="address" target="_blank"></a></span>
+      </p>
+    </footer>
+    <audio id="playback" src="sample.wav" preload="auto"></audio>
+  </body>
+</html>

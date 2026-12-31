@@ -1,0 +1,75 @@
+/* A conference interpreter's console: enamel plate, numbered channels, one lamp. */
+body {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--enamel);
+  color: var(--ink);
+}
+header {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  padding: 18px 32px;
+  border-bottom: 1px solid var(--rule);
+}
+header p, header h1 { margin: 0; }
+h1 { font: 600 19px/1.2 var(--label); }
+#where { color: var(--quiet); font-size: 15px; margin-left: auto; }
+#air { display: flex; align-items: center; gap: 10px; font: 600 19px/1.2 var(--label); font-variant-numeric: tabular-nums; }
+#lamp { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--quiet); }
+[data-state='live'] #lamp { background: var(--lamp); border-color: var(--lamp); }
+
+main { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); min-height: 0; }
+
+#floor { padding: 40px 32px; display: grid; align-items: end; min-width: 0; }
+#before h2 { font: 400 clamp(38px, 4.6vw, 64px) / 1.05 var(--text); letter-spacing: -0.02em; margin: 0 0 28px; max-width: 9ch; }
+#spoken { display: flex; flex-wrap: wrap; margin-bottom: 36px; }
+#spoken label { cursor: pointer; }
+#spoken input { position: absolute; opacity: 0; }
+#spoken span { display: block; padding: 11px 22px; border: 1px solid var(--ink); margin-right: -1px; font-size: 19px; }
+#spoken input:checked + span { background: var(--ink); color: var(--plate); }
+#spoken input:focus-visible + span { outline: 3px solid var(--lamp); outline-offset: 2px; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+button { padding: 13px 22px; border: 1px solid var(--ink); border-radius: 0; background: transparent; font: 600 18px/1.2 var(--label); cursor: pointer; }
+button:hover { background: var(--plate); }
+button.primary { background: var(--lamp); border-color: var(--lamp); color: #fff; }
+button.primary:hover { background: #a92f0e; }
+button:disabled { opacity: 0.5; cursor: default; }
+#problem { color: #9c2a0b; font-weight: 600; margin: 20px 0 0; max-width: 46ch; }
+
+#during { display: grid; grid-template-rows: 1fr auto; gap: 32px; height: 100%; min-width: 0; }
+#heard { display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; height: calc(100vh - 372px); min-height: 220px; }
+#heard p { margin: 0 0 14px; font-size: 21px; line-height: 1.35; color: var(--quiet); }
+#heard p:last-child { margin: 8px 0 0; font-size: clamp(30px, 3.3vw, 46px); line-height: 1.15; letter-spacing: -0.015em; color: var(--ink); }
+#heard p.partial { color: var(--quiet); }
+
+#channels { background: var(--plate); border-left: 1px solid var(--rule); display: grid; grid-auto-rows: minmax(98px, 1fr); }
+.channel { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 4px 18px; padding: 10px 32px 9px 22px; border-bottom: 1px solid var(--rule); align-content: center; }
+.channel:last-child { border-bottom: 0; }
+.number { font: 500 72px/0.9 var(--label); grid-row: span 2; align-self: center; text-align: center; }
+.about { display: flex; gap: 14px; align-items: baseline; font-size: 15px; color: var(--quiet); }
+.about b { font: 600 17px/1.4 var(--label); color: var(--ink); }
+.about b:lang(ur) { line-height: 1.5 !important; font-family: 'Plex Arabic', sans-serif; }
+.about .delay { margin-left: auto; font-variant-numeric: tabular-nums; }
+.latest { margin: 0; font-size: 20px; line-height: 1.4; min-height: 1.4em; }
+.latest:lang(ur) { font-size: 17px; }
+
+footer { display: flex; align-items: center; gap: 22px; padding: 18px 32px; border-top: 1px solid var(--rule); }
+#qr { width: 92px; height: 92px; background: #fff; padding: 6px; }
+#qr svg { display: block; width: 100%; height: 100%; }
+footer p { margin: 0; display: grid; gap: 4px; font-size: 17px; }
+footer strong { font: 600 22px/1.2 var(--label); }
+footer a { color: inherit; font-weight: 600; overflow-wrap: anywhere; }
+
+@media (max-width: 860px) {
+  header { flex-wrap: wrap; gap: 6px 20px; padding: 16px 20px; }
+  main { grid-template-columns: minmax(0, 1fr); }
+  #floor { padding: 32px 20px; }
+  #heard { height: 260px; }
+  #channels { border-left: 0; border-top: 1px solid var(--rule); }
+  .channel { padding-inline: 12px 20px; grid-template-columns: 56px minmax(0, 1fr); }
+  .number { font-size: 56px; }
+  footer { padding: 18px 20px; }
+}

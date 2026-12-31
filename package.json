@@ -1,0 +1,30 @@
+{
+  "name": "offline-live-captions",
+  "version": "0.1.0",
+  "description": "Live talk captions in five languages, made entirely on one laptop with no internet.",
+  "private": true,
+  "license": "MIT",
+  "author": "Danyal Ahmed",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@browsermt/bergamot-translator": "0.4.9",
+    "@langle/mt-de-en": "2026.1125.0",
+    "@langle/mt-en-ar": "2026.1125.0",
+    "@langle/mt-en-de": "2026.1125.0",
+    "@langle/mt-en-hi": "2026.1125.0",
+    "@langle/mt-en-ur": "2026.1207.0",
+    "qrcode": "1.5.4",
+    "sherpa-onnx-node": "2.0.4",
+    "tar-stream": "3.3.0",
+    "unbzip2-stream": "1.4.3",
+    "ws": "8.23.4"
+  }
+}

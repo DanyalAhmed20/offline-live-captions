@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0e1c17" />
+    <title>Live captions</title>
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="fonts.css" />
+    <link rel="stylesheet" href="listen.css" />
+    <script type="module" src="listen.js"></script>
+  </head>
+  <body>
+    <nav id="dial" aria-label="Choose your language"></nav>
+    <main id="captions" aria-live="polite"></main>
+    <button id="latest" hidden>Latest</button>
+    <footer>
+      <p id="status" role="status"></p>
+      <div role="group" aria-label="Text size">
+        <button id="smaller" aria-label="Smaller text">A</button>
+        <button id="larger" aria-label="Larger text">A</button>
+      </div>
+    </footer>
+  </body>
+</html>
