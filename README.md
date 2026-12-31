@@ -27,20 +27,7 @@ Phones need to be on the same Wi-Fi as the laptop. The Wi-Fi doesn't need intern
 
 ## How it works
 
-```mermaid
-flowchart LR
-  mic([Microphone]) --> vad[Find where each<br/>sentence ends]
-  subgraph laptop [One laptop, no internet]
-    vad --> asr[Speech to text<br/>Whisper base]
-    asr --> t1[to Arabic]
-    asr --> t2[to German]
-    asr --> t3[to Hindi]
-    asr --> t4[to Urdu]
-    t1 & t2 & t3 & t4 --> board[Caption board]
-    asr --> board
-  end
-  board -->|Wi-Fi| p1([Phones])
-```
+![Microphone, sentence detection, speech to text, four translation models side by side and a caption board on one laptop, then phones over Wi-Fi](docs/how-it-works.svg)
 
 | Part | What does it | Where |
 | --- | --- | --- |
